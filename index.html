@@ -71,7 +71,15 @@
 .recall{font-size:14px}.recall div{display:flex;justify-content:space-between;margin-top:9px}.recall .track{background:#e3e6ed;height:10px;margin-top:3px}.track i{background:#788390}.track:last-of-type i{background:var(--blue)}
 .afford details figure{margin:16px 0}
 @media(max-width:800px){.panels,.pick{display:grid;grid-template-columns:1fr 1fr}.afford .results{grid-template-columns:1fr}.pick button{padding:9px 4px;font-size:14px}.afford .cloud img{min-width:0}.panels>div{font-size:13px}}
-#view0 .cloud img{width:715%}#view1 .cloud img{width:675%}#view3 .cloud img{width:650%}</style></head>
+#view0 .cloud img{width:715%}#view1 .cloud img{width:675%}#view3 .cloud img{width:650%}#early-work article:last-child{border-bottom:none}
+#early-work figcaption{margin-top:14px;line-height:1.45}
+.renders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px}
+.renders img{display:block;width:100%;height:auto;margin-bottom:6px}
+.flight-chart{font-size:14px;font-variant-numeric:tabular-nums}
+.flight-chart div{display:grid;grid-template-columns:62px 1fr 55px;align-items:center;gap:8px;margin-top:10px;text-align:right}
+.flight-chart span{background:#e7e8ec}
+.flight-chart i{display:block;background:var(--blue);height:14px}
+</style></head>
 <body><nav id="top"><a href="#top" aria-label="Yamin Myat Aung">yma</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav>
 <main>
 <div class="intro"><div><div class="role">Software engineering student · Seoul, South Korea</div>
@@ -164,8 +172,22 @@
 <div class="compact"><b>House prices</b><p>We estimated sale prices from property features and compared our estimates with actual sales.</p></div>
 </section>
 <details id="early-work"><summary><span>Additional Coursework</span><small>2 projects</small></summary>
-<div class="compact"><a href="https://github.com/Yamin310702/tensorflow-ml-ymma">Handwritten digits</a><p>I trained two Keras networks on MNIST. With 30% dropout, the second network misread 262 of 10,000 test digits, down from 305.</p></div>
-<div class="compact"><a href="https://github.com/Yamin310702/machine-learning-project">Six ML equations</a><p>I implemented six functions in Python and NumPy, then compared the speed of a Python loop and a vectorized version of softmax.</p></div>
+<article id="nerf"><div><h3>Novel View Synthesis with NeRF</h3>
+<p>I trained a neural radiance field on eight views of a synthetic scene and asked it to render a ninth. Without positional encoding, the checkerboard blurred into streaks. With encoding, I could make out individual squares and the edges of the green box.</p>
+<p>Both runs used 2,000 training steps. On the held-out view, positional encoding improved PSNR by <strong>9.63 dB</strong>.</p></div>
+<figure><div class="renders">
+<div><img src="nerf-plain.png" width="64" height="64" alt="Blurred floor and indistinct objects">No encoding<br><b>13.66 dB</b></div>
+<div><img src="nerf-encoded.png" width="64" height="64" alt="Checkerboard, green box and purple sphere rendered with positional encoding">Encoded<br><b>23.29 dB</b></div>
+<div><img src="nerf-reference.png" width="64" height="64" alt="Reference image of the same scene">Reference</div>
+</div><figcaption>Higher PSNR means a closer match to the reference image.</figcaption></figure></article>
+<article id="flight"><div><h3>Player Performance in Flappy Bird</h3>
+<p>Our team varied jump power, pipe spacing and gap size to see how each affected survival time. Ten players tried all 18 combinations, giving us 180 trials.</p>
+<p>Players lasted about 16 seconds on average at the lowest jump setting and just over 6 seconds at the highest.</p></div>
+<figure class="flight-chart"><b>Mean survival time by jump power</b>
+<div>Power 8<span><i style="width:99.59%"></i></span>15.94 s</div>
+<div>Power 9<span><i style="width:57.37%"></i></span>9.18 s</div>
+<div>Power 10<span><i style="width:39.18%"></i></span>6.27 s</div>
+<figcaption>Each bar averages 60 trials across all pipe spacings and gap sizes.</figcaption></figure></article>
 </details>
 
 <div class="about"><section id="education"><h2>Education</h2><p>Chung-Ang University · Seoul, South Korea</p><p>Bachelor’s degree in Software Engineering<br>Expected August 2027</p><p>Coursework includes Computer Vision, 3D Machine Intelligence and Machine Learning Project.</p></section>
