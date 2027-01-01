@@ -50,7 +50,7 @@ for(let i=0;i<4000;i++){let x=random()*2.06-1.03;points.push([x,3.55+random()*.4
 function draw(){
  ctx.clearRect(0,0,1150,1000);
  let c=Math.cos(angle),s=Math.sin(angle);
- function project([x,y,z,k]){let depth=z*c-x*s;return [575+211*(x*c+z*s),515-194*(y-2)+83*depth,depth+.42*y,k]}
+ function project([x,y,z,k]){let depth=z*c-x*s;return [575+198*(x*c+z*s),490-182*(y-2)+76*depth,depth+.42*y,k]}
  ctx.strokeStyle='#819c8944';ctx.lineWidth=1.4;
  for(let i=-4;i<=4;i++)for(let j of [-1,1]){
  let p=project([i*.42,0,0]),a=project([i*.42,0,j*1.65]),b=project([0,0,i*.42]),e=project([j*1.65,0,i*.42]);ctx.beginPath();ctx.moveTo(...p.slice(0,2));ctx.lineTo(...a.slice(0,2));ctx.moveTo(...b.slice(0,2));ctx.lineTo(...e.slice(0,2));ctx.stroke()}
