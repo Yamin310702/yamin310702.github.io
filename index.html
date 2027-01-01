@@ -26,8 +26,25 @@
 .examples figcaption{display:block;margin-top:10px;line-height:1.5}
 .clips a{font-size:inherit;margin:0}.clips>small{display:block}
 @media(max-width:800px){.examples{grid-template-columns:1fr}.examples video{height:auto}.examples figure:first-child video{aspect-ratio:540/347}.examples figure:last-child video{aspect-ratio:540/514}}
-.errors{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:none;border-top:1px solid var(--line);padding-top:18px;font-variant-numeric:tabular-nums}.errors figcaption{grid-column:1/-1}.errors div{display:grid;font-size:15px}.errors b{font:24px/1.6 Georgia}.errors strong{font-weight:500;color:#994510}.errors div:first-of-type strong{color:var(--blue)}.clips figcaption a{white-space:nowrap}
+.errors{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:none;border-top:1px solid var(--line);padding-top:18px;font-variant-numeric:tabular-nums}.errors figcaption{grid-column:1/-1}.errors div{display:grid;font-size:15px}.errors b{font:24px/1.6 Georgia}.errors strong{font-weight:500;color:var(--blue)}.errors div:first-of-type strong{color:var(--blue)}.clips figcaption a{white-space:nowrap}
 @media(max-width:800px){.errors{grid-template-columns:1fr}.errors div{grid-template-columns:1fr auto;align-items:center}.errors b{grid-row:2;font-size:21px}.errors strong{grid-column:2;grid-row:2}}
+
+.cf{grid-column:1/-1;min-width:0;border-top:1px solid var(--line)}
+.cf h4{font:normal 25px/1.25 Georgia;letter-spacing:-.02em;margin:24px 0 16px}
+.cf img{display:block;width:100%;height:auto;background:white}
+.cf figure{max-width:none;width:100%}.cf figure a,.cf figcaption{display:block;margin:0}
+.cf figcaption{margin-top:9px}.cf a{margin:0;font-size:inherit}
+.results,.papers{display:grid;grid-template-columns:2fr 3fr;gap:4%;margin:28px 0;align-items:start}
+.results h4{margin-top:0}.results p{font-size:16px}.results label{font-size:14px}
+#metric{border:1px solid #9ba8bf;color:#143886;background:#fff;border-radius:4px;font:inherit;font-size:15px;padding:8px}
+#reading{font-size:14px;color:#4e5866}.heat{border-spacing:3px;border-collapse:separate;table-layout:fixed;width:100%;max-width:none}
+.heat th,.heat td{padding:7px 3px;border:0;line-height:1.25;text-align:center}
+.heat th:first-child{width:30%;text-align:left;font-weight:500}.heat th:last-child{width:26%}
+.heat tr:last-child{font-weight:bold}.heat caption{font-size:13px}
+.cf details{border-block:1px solid var(--line);margin:0 0 14px}
+.cf summary{cursor:pointer;color:var(--blue);font-size:16px;padding:13px 0}
+.papers{grid-template-columns:1fr 1fr;margin-top:8px}
+@media(max-width:800px){.results,.papers{grid-template-columns:1fr;gap:12px}.heat{font-size:clamp(11px,3.1vw,14px);border-spacing:2px}.heat td,.heat th{padding:8px 0}.heat th:last-child{width:27%}.cf img{width:100%}.cf>figure a{overflow-x:auto}.cf>figure img{min-width:620px}.cf>figure figcaption:before{content:"Swipe to see all examples. ";color:var(--blue)}}
 </style></head>
 <body><nav id="top"><a href="#top" aria-label="Yamin Myat Aung">yma</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav>
 <main>
@@ -47,8 +64,8 @@
 <figure class="study"><a href="https://yamin310702.github.io/T14-Affordance-Project/assets/success.png"><img src="https://yamin310702.github.io/T14-Affordance-Project/assets/success.png" loading="lazy" alt="Research figure comparing labeled chair regions, OpenAD, two model variants and the remaining errors"></a><figcaption>Chair example from our study. Select the figure for a closer look.</figcaption></figure></article>
 <article id="tracking"><div><h3>Multi-Object Tracking with ByteTrack</h3>
 <p>I built a pedestrian tracker that reconnects a person’s path after someone walks in front of them. It uses YOLOv8n to detect people, then combines motion estimates with OSNet appearance features to match them across frames.</p>
-<p>On three MOT17 development scenes, my tracker (V138) missed 4,038 fewer detections than ByteTrack. Its identity score (IDF1) rose by 5.75 points.</p>
-<p>V138 also produced 1,720 more false positives and switched identities five more times. On the same T4 GPU it took about four times as long per frame.</p>
+<p>My tracker (V138) missed <strong>14.1% fewer detections</strong> than ByteTrack across three MOT17 development scenes. It also scored higher on both identity matching and overall tracking accuracy.</p>
+<p>ByteTrack was faster and produced fewer false alarms. On the same T4 GPU it took 29.54 ms per frame, compared with 122.64 ms for V138.</p>
 <a href="https://github.com/Yamin310702/bytetrack-association-study">Tracking code and benchmarks</a></div>
 <figure class="scores">
 <div class="legend"><span>ByteTrack</span><span>V138</span></div>
@@ -59,23 +76,40 @@
 <div class="measure">Time per frame · ms <small>↓</small></div><div class="bar series0" aria-label="ByteTrack 29.54"><i style="width:22.723%"></i><span>29.54</span></div>
 <div class="bar series1" aria-label="V138 122.64"><i style="width:94.338%"></i><span>122.64</span></div>
 <figcaption>Arrows indicate the preferred direction. Scores use a 0–100 scale.</figcaption></figure>
-<figure class="errors"><figcaption>Errors across the three development scenes · ByteTrack → V138</figcaption>
+<figure class="errors"><figcaption>V138 gains over ByteTrack · MOT17 development scenes 04, 05 and 11</figcaption>
 <div><span>Missed detections</span><b>28,557 → 24,519</b><strong>4,038 fewer</strong></div>
-<div><span>False positives</span><b>2,579 → 4,299</b><strong>1,720 more</strong></div>
-<div><span>Identity switches</span><b>127 → 132</b><strong>5 more</strong></div></figure>
-<section class="clips"><h4>What happens when a detection gets weaker?</h4>
-<p>In an earlier MOT17-02 experiment, I used the same YOLOX detections in both panels. The left panel keeps only high-confidence detections. The right lets ByteTrack use weaker detections to reconnect tracks.</p>
+<div><span>Identity matching (IDF1)</span><b>59.16 → 64.91</b><strong>+5.75 points</strong></div>
+<div><span>Tracking accuracy (HOTA)</span><b>47.00 → 52.07</b><strong>+5.07 points</strong></div>
+<figcaption>ByteTrack had fewer false positives (2,579 vs. 4,299) and fewer identity switches (127 vs. 132).</figcaption></figure>
+<section class="clips"><h4>How ByteTrack recovers pedestrians</h4>
+<p>In an earlier experiment, I ran ByteTrack twice on the same YOLOX detections. Letting it use low-confidence detections reduced missed detections by <strong>1,501</strong> and identity switches from <strong>196 to 173</strong> across seven MOT17 scenes. It also added 936 false positives.</p>
+<p>In both clips, the left side uses high-confidence detections only. The right shows full ByteTrack.</p>
 <div class="examples"><figure><h5>Recovering a pedestrian</h5>
 <video controls playsinline muted preload="none" aria-label="Recovering a pedestrian, high-confidence only versus full ByteTrack" poster="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/recovery/frame_373.png" src="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/recovery/comparison.mp4"></video>
 <figcaption>At frame 373, look at the doorway. The green box marks the pedestrian. Only the right panel shows the orange tracking box, with a detection score of 0.15. <a href="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/recovery/frame_373.png">Inspect frame 373</a></figcaption></figure><figure><h5>Following an ID through a crossing</h5>
 <video controls playsinline muted preload="none" aria-label="Following an ID through a crossing, high-confidence only versus full ByteTrack" poster="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/frame_357.png" src="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/comparison.mp4"></video>
 <figcaption>Watch the pedestrians overlap near the center. Pause around frame 357 and follow the numbered boxes as the walkers separate. <a href="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/frame_357.png">Inspect frame 357</a></figcaption></figure></div><small>These clips show the <a href="https://github.com/Yamin310702/bytetrack-association-study/tree/main/archive/early_bytetrack">early ByteTrack experiment</a>. The V138 charts above use <a href="https://github.com/Yamin310702/bytetrack-association-study/tree/main/final_2026/verified_results/official_comparison">separate runs on MOT17-04, 05 and 11</a>.</small></section></article>
-<article><div><h3>AI Image Detection Under Blur and Compression</h3>
+<article id="cifake"><div><h3>CIFAKE · AI Image Detection Under Blur and Compression</h3>
 <p>Our team compared five detectors on 9,766 CIFAKE validation images under 37 conditions. The model we built ranked first on clean images and last after degradation.</p>
-<p>We retrained it with Gaussian blur and a consistency loss. Balanced accuracy across seven families of image degradation rose from 69.15% to 89.71%. Clean accuracy fell from 95.59% to 94.95%.</p>
-<p>We used different training setups for the five models, so the comparison can’t isolate the effect of architecture.</p>
+<p>Training with Gaussian blur and a consistency loss raised average accuracy on degraded images from <strong>69.15% to 89.71%</strong>. Clean accuracy fell by 0.64 percentage points.</p>
+<p>The biggest gain was on out-of-focus images. Accuracy rose from 59.84% to 89.77%, even though we used only Gaussian blur for adaptation.</p>
 <a href="https://github.com/Yamin310702/cifake-robustness-project">Experiments and error analysis</a></div>
-<table><caption>Before retraining. The degraded score gives each of seven degradation families equal weight.</caption><thead><tr><th>Detector</th><th>Clean</th><th>Degraded</th></tr></thead><tbody><tr><td>EfficientNet-B0</td><td>91.54%</td><td>78.49%</td></tr><tr><td>MobileNetV3-S</td><td>95.46%</td><td>74.70%</td></tr><tr><td>SmallCNN</td><td>94.88%</td><td>71.90%</td></tr><tr><td>ResNet18</td><td>89.47%</td><td>71.23%</td></tr><tr><td>Our CNN</td><td>95.59%</td><td>69.15%</td></tr></tbody></table></article>
+<table><caption>Before retraining. The models used different training setups, so architecture alone can’t explain the ranking.</caption><thead><tr><th>Detector</th><th>Clean</th><th>Degraded</th></tr></thead><tbody><tr><td>EfficientNet-B0</td><td>91.54%</td><td>78.49%</td></tr><tr><td>MobileNetV3-S</td><td>95.46%</td><td>74.70%</td></tr><tr><td>SmallCNN</td><td>94.88%</td><td>71.90%</td></tr><tr><td>ResNet18</td><td>89.47%</td><td>71.23%</td></tr><tr><td>Our CNN</td><td>95.59%</td><td>69.15%</td></tr></tbody></table>
+<section class="cf"><h4>What the detector sees</h4>
+<figure><a href="https://raw.githubusercontent.com/Yamin310702/cifake-robustness-project/main/results/figures/combined_degradation_examples.png"><img loading="lazy" src="https://raw.githubusercontent.com/Yamin310702/cifake-robustness-project/main/results/figures/combined_degradation_examples.png" alt="The same synthetic image above and real image below, shown clean, JPEG compressed, and with Gaussian, motion and defocus blur, with and without compression."></a>
+<figcaption>Two 32 × 32 images from CIFAKE. Each pair after the first two columns shows blur alone and then blur followed by JPEG compression. Select the figure to enlarge it.</figcaption></figure>
+<div class="results"><div><h4>Which training change helped?</h4>
+<p>Most of the gain came from adding blurred images during training. That took average accuracy on degraded images to 89.00%. Adding a loss that encourages consistent predictions on clean and blurred copies brought it to 89.71%.</p>
+<p>JPEG compression alone was different. The original model already scored 94.65% and retraining didn’t improve it.</p>
+<label for="metric">Compare scores</label> <select id="metric"><option>Accuracy</option><option>AI image recall</option><option>Macro F1</option></select>
+<p id="reading" aria-live="polite"></p></div>
+<table class="heat"><caption>Validation scores (%) · Seed 42. Darker blue means a higher score. The average weights all seven degradation families equally and excludes clean images.</caption>
+<thead><tr><th scope="col">Image</th><th scope="col">Original</th><th scope="col">Blur<br>training</th><th scope="col">Blur +<br>consistency</th></tr></thead><tbody><tr><th scope="row">Clean</th><td data-v="95.59,94.99,95.58">95.59%</td><td data-v="95.21,96.43,95.21">95.21%</td><td data-v="94.95,95.76,94.95">94.95%</td></tr><tr><th scope="row">JPEG</th><td data-v="94.65,96.18,94.65">94.65%</td><td data-v="94.57,95.73,94.57">94.57%</td><td data-v="94.50,94.19,94.50">94.50%</td></tr><tr><th scope="row">Gaussian blur</th><td data-v="65.72,31.86,59.79">65.72%</td><td data-v="89.84,87.42,89.82">89.84%</td><td data-v="91.13,90.11,91.12">91.13%</td></tr><tr><th scope="row">Motion blur</th><td data-v="69.89,41.05,65.23">69.89%</td><td data-v="87.69,86.42,87.56">87.69%</td><td data-v="87.90,88.15,87.74">87.90%</td></tr><tr><th scope="row">Defocus</th><td data-v="59.84,20.69,52.06">59.84%</td><td data-v="88.31,85.56,88.27">88.31%</td><td data-v="89.77,88.45,89.74">89.77%</td></tr><tr><th scope="row">Gaussian + JPEG</th><td data-v="64.91,30.63,59.31">64.91%</td><td data-v="87.77,80.92,87.66">87.77%</td><td data-v="88.79,82.69,88.71">88.79%</td></tr><tr><th scope="row">Motion + JPEG</th><td data-v="68.77,38.83,63.55">68.77%</td><td data-v="87.62,84.90,87.51">87.62%</td><td data-v="87.55,85.31,87.42">87.55%</td></tr><tr><th scope="row">Defocus + JPEG</th><td data-v="60.27,22.11,53.00">60.27%</td><td data-v="87.16,81.00,87.05">87.16%</td><td data-v="88.33,83.02,88.24">88.33%</td></tr><tr><th scope="row">Degraded avg.</th><td data-v="69.15,40.19,63.94">69.15%</td><td data-v="89.00,85.99,88.92">89.00%</td><td data-v="89.71,87.42,89.64">89.71%</td></tr></tbody></table></div>
+<details><summary>View the original experiment figures</summary>
+<div class="papers"><figure><a href="https://raw.githubusercontent.com/Yamin310702/cifake-robustness-project/main/results/figures/research_questions_rq1.png"><img loading="lazy" src="https://raw.githubusercontent.com/Yamin310702/cifake-robustness-project/main/results/figures/research_questions_rq1.png" alt="Heatmaps comparing accuracy and macro F1 across five detectors before retraining"></a><figcaption>Five detectors before retraining</figcaption></figure>
+<figure><a href="https://raw.githubusercontent.com/Yamin310702/cifake-robustness-project/main/results/figures/research_questions_rq2.png"><img loading="lazy" src="https://raw.githubusercontent.com/Yamin310702/cifake-robustness-project/main/results/figures/research_questions_rq2.png" alt="Bar charts comparing the three versions of the custom CNN by image condition"></a><figcaption>Our CNN under three training strategies</figcaption></figure></div></details>
+<small>Exploratory results on a reused validation split. <a href="https://github.com/Yamin310702/cifake-robustness-project/blob/main/results/summary/research_questions_group_summary.csv">Source data</a> · <a href="https://github.com/Yamin310702/cifake-robustness-project/blob/main/docs/RESEARCH_QUESTIONS_RESULTS.md">Full report</a></small>
+</section></article>
 </section>
 <section id="other-projects"><div class="title"><h2>Other Projects</h2></div>
 <div class="compact"><b>Image background editor</b><p>I built a photo editor that separates a subject from the background of an image.</p></div>
@@ -124,4 +158,18 @@ function draw(){
 draw();document.querySelector('button').onclick=()=>{angle+=Math.PI/6;draw()};
 let last;canvas.onpointerdown=e=>{last=e.clientX;canvas.setPointerCapture(e.pointerId)};
 canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){angle+=(e.clientX-last)*.012;last=e.clientX;draw()}};
+const selector=document.querySelector('#metric');
+function renderScores(){
+ const index=selector.selectedIndex;
+ document.querySelectorAll('.heat td').forEach(cell=>{
+ const value=Number(cell.dataset.v.split(',')[index]);
+ cell.textContent=value.toFixed(2)+'%';
+ const t=Math.min(1,Math.max(0,(value-40)/60));
+ const rgb=[239,244,253].map((c,i)=>Math.round(c+([28,66,155][i]-c)*t));
+ cell.style.backgroundColor='rgb('+rgb.join(',')+')';
+ cell.style.color=rgb[1]<125?'white':'#101921';
+ });
+ document.querySelector('#reading').textContent=['Accuracy measures how often the detector gets the label right.','AI image recall measures the share of generated images correctly flagged as fake.','Macro F1 averages the F1 scores for real and generated images, giving each class equal weight.'][index];
+}
+selector.onchange=renderScores;renderScores();
 </script></body></html>
