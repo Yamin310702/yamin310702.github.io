@@ -6,7 +6,29 @@
 *{box-sizing:border-box}html{background:#fbfaf6;color:#212329;--blue:#2148b1;--line:#d4d5ce}body{width:min(90%,980px);margin:auto;font:17px/1.58 -apple-system,BlinkMacSystemFont,Arial,sans-serif}a,button{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:hover,button:hover{color:#a43e21}nav,footer,figcaption,.title{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{padding:24px 0;border-bottom:1px solid var(--line);font-size:15px;gap:26px}nav a:first-child{font:italic bold 24px Georgia;margin-right:auto;text-decoration:none}nav a:not(:hover){text-decoration:none}h1,h2,h3{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.035em;margin:0}h1{font-size:clamp(47px,6vw,73px);letter-spacing:-.055em}h3{font-size:29px}p{margin:12px 0;color:#353a40}.intro,article,.about{display:grid;grid-template-columns:1.65fr 1fr;gap:5%;align-items:center}.intro{padding:52px 0 60px}.intro p{font-size:19px;margin:18px 0;max-width:46ch}.intro a{margin-right:22px}figure{margin:0;min-width:0}canvas{width:100%;display:block;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}figcaption,small,time,footer,caption{font-size:14px;color:#5c6269}button{border:0;background:none;font:inherit;cursor:pointer;padding:6px 0}section{scroll-margin:18px}.title,.about,footer{border-top:1.5px solid #31353b;padding:22px 0}.title small{font-variant-numeric:tabular-nums}article{border-bottom:1px solid var(--line);padding:31px 0 36px}article a{font-size:15px;margin-right:20px}article h3{margin-bottom:16px}article:first-of-type{border-top:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}caption{text-align:left;caption-side:bottom;padding-top:9px;font-size:13px}strong{color:var(--blue)}.note{font:italic 21px/1.4 Georgia;color:var(--blue);border-left:2px solid;padding:4px 0 4px 22px}h4{font:italic 23px Georgia;margin:32px 0 12px}.compact{display:grid;grid-template-columns:30% 1fr;gap:20px;border-top:1px solid var(--line);padding:15px 0;font-size:16px}.compact p{margin:0}.compact b{font-weight:550}.about{margin-top:44px;align-items:start;padding:32px 0}.about h2,#contact h2{font-size:30px}#contact{border-top:1px solid var(--line);padding:30px 0 40px}#contact p{max-width:65ch}footer{padding-bottom:46px}.chart{display:block;width:100%;height:auto}.role{font-size:15px;color:var(--blue);margin:0 0 8px}#journey{margin-top:37px}#journey p{max-width:68ch}
 @media(max-width:800px){.intro,article,.about{grid-template-columns:1fr;gap:24px}.intro{padding:36px 0}.intro p{font-size:17px}figure,table{width:100%;max-width:390px;justify-self:center}.intro figure{max-width:310px}.compact{grid-template-columns:1fr;gap:3px}nav{gap:14px;font-size:14px;flex-wrap:wrap}nav a:first-child{font-size:21px}.title{align-items:baseline;flex-wrap:wrap;gap:8px}h1{font-size:clamp(39px,9.7vw,61px)}h3{font-size:26px}.intro a{margin-right:14px}article{padding:25px 0}.about{margin-top:30px}footer{font-size:13px}}
 #other-projects,#early-work{margin-top:42px}
-.study{grid-column:1/-1;width:100%;max-width:100%;margin:0 auto}.study img{display:block;width:100%;max-height:280px;object-fit:contain}.study figcaption{margin-top:9px}article{row-gap:25px}.role{line-height:1.5}.intro a{display:inline-block} #contact a{overflow-wrap:anywhere}</style></head>
+.study{grid-column:1/-1;width:100%;max-width:100%;margin:0 auto}.study img{display:block;width:100%;max-height:280px;object-fit:contain}.study figcaption{margin-top:9px}article{row-gap:25px}.role{line-height:1.5}.intro a{display:inline-block} #contact a{overflow-wrap:anywhere}
+.scores{font-size:14px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:20px}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;background:#788390;margin-right:6px}
+.legend span+span:before,.series1 i{background:var(--blue)}
+.measure{margin:17px 0 5px;font-weight:600}
+.bar{display:grid;grid-template-columns:1fr 54px;align-items:center;text-align:right;line-height:1.45}
+.bar i{background-color:#788390;height:10px}
+.bar.series1 i{background-color:var(--blue)}
+.scores figcaption{margin-top:14px;font-size:13px}
+.clips{grid-column:1/-1;min-width:0;border-top:1px solid var(--line)}
+.clips h4{margin:24px 0 8px;font:normal 25px Georgia;letter-spacing:-.02em}
+.clips p{max-width:82ch;font-size:16px}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:21px 0}
+.examples figure{min-width:0;max-width:100%}
+.examples h5{font-size:16px;margin:0 0 9px;font-weight:600}
+.examples video{display:block;width:100%;height:clamp(260px,33vw,365px);object-fit:contain;background:#101216}
+.examples figcaption{display:block;margin-top:10px;line-height:1.5}
+.clips a{font-size:inherit;margin:0}.clips>small{display:block}
+@media(max-width:800px){.examples{grid-template-columns:1fr}.examples video{height:auto}.examples figure:first-child video{aspect-ratio:540/347}.examples figure:last-child video{aspect-ratio:540/514}}
+.errors{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:none;border-top:1px solid var(--line);padding-top:18px;font-variant-numeric:tabular-nums}.errors figcaption{grid-column:1/-1}.errors div{display:grid;font-size:15px}.errors b{font:24px/1.6 Georgia}.errors strong{font-weight:500;color:#994510}.errors div:first-of-type strong{color:var(--blue)}.clips figcaption a{white-space:nowrap}
+@media(max-width:800px){.errors{grid-template-columns:1fr}.errors div{grid-template-columns:1fr auto;align-items:center}.errors b{grid-row:2;font-size:21px}.errors strong{grid-column:2;grid-row:2}}
+</style></head>
 <body><nav id="top"><a href="#top" aria-label="Yamin Myat Aung">yma</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav>
 <main>
 <div class="intro"><div><div class="role">Software engineering student · Seoul, South Korea</div>
@@ -23,12 +45,31 @@
 <a href="https://yamin310702.github.io/T14-Affordance-Project/">Figures and report</a><a href="https://github.com/Yamin310702/T14-Affordance-Project">Code</a></div>
 <table><caption>2,285 objects, four views each. We reused the validation set, so the results are exploratory.</caption><thead><tr><th>Metric</th><th>Baseline</th><th>Ours</th></tr></thead><tbody><tr><td>False alarms</td><td>28.61%</td><td><strong>27.44%</strong></td></tr><tr><td>Foreground recall</td><td>86.72%</td><td>85.99%</td></tr><tr><td>Mean IoU</td><td>40.29%</td><td>40.75%</td></tr></tbody></table>
 <figure class="study"><a href="https://yamin310702.github.io/T14-Affordance-Project/assets/success.png"><img src="https://yamin310702.github.io/T14-Affordance-Project/assets/success.png" loading="lazy" alt="Research figure comparing labeled chair regions, OpenAD, two model variants and the remaining errors"></a><figcaption>Chair example from our study. Select the figure for a closer look.</figcaption></figure></article>
-<article><div><h3>Multi-Object Tracking</h3>
+<article id="tracking"><div><h3>Multi-Object Tracking with ByteTrack</h3>
 <p>I built a pedestrian tracker that reconnects a person’s path after someone walks in front of them. It uses YOLOv8n to detect people, then combines motion estimates with OSNet appearance features to match them across frames.</p>
-<p>On three MOT17 development scenes, my tracker missed 4,038 fewer detections than ByteTrack. Its identity score (IDF1) rose from 59.16 to 64.91.</p>
-<p>The higher score came with two costs. My tracker switched identities five more times and took about four times as long per frame.</p>
+<p>On three MOT17 development scenes, my tracker (V138) missed 4,038 fewer detections than ByteTrack. Its identity score (IDF1) rose by 5.75 points.</p>
+<p>V138 also produced 1,720 more false positives and switched identities five more times. On the same T4 GPU it took about four times as long per frame.</p>
 <a href="https://github.com/Yamin310702/bytetrack-association-study">Tracking code and benchmarks</a></div>
-<figure><svg class="chart" viewBox="0 0 330 144" role="img" aria-label="ByteTrack took 29.54 milliseconds per frame and my tracker took 122.64."><g fill="#242832" font-size="14"><text x="0" y="19">ByteTrack</text><text x="328" y="19" text-anchor="end">29.54 ms</text><rect y="30" width="79" height="16" fill="#939ba6"/><text x="0" y="84">My tracker</text><text x="328" y="84" text-anchor="end">122.64 ms</text><rect y="96" width="328" height="16" fill="#2148b1"/></g></svg><figcaption>Time per frame on the same T4 GPU</figcaption></figure></article>
+<figure class="scores">
+<div class="legend"><span>ByteTrack</span><span>V138</span></div>
+<div class="measure">Identity score · IDF1 <small>↑</small></div><div class="bar series0" aria-label="ByteTrack 59.16"><i style="width:59.164%"></i><span>59.16</span></div>
+<div class="bar series1" aria-label="V138 64.91"><i style="width:64.914%"></i><span>64.91</span></div>
+<div class="measure">Tracking accuracy · HOTA <small>↑</small></div><div class="bar series0" aria-label="ByteTrack 47.00"><i style="width:46.999%"></i><span>47.00</span></div>
+<div class="bar series1" aria-label="V138 52.07"><i style="width:52.066%"></i><span>52.07</span></div>
+<div class="measure">Time per frame · ms <small>↓</small></div><div class="bar series0" aria-label="ByteTrack 29.54"><i style="width:22.723%"></i><span>29.54</span></div>
+<div class="bar series1" aria-label="V138 122.64"><i style="width:94.338%"></i><span>122.64</span></div>
+<figcaption>Arrows indicate the preferred direction. Scores use a 0–100 scale.</figcaption></figure>
+<figure class="errors"><figcaption>Errors across the three development scenes · ByteTrack → V138</figcaption>
+<div><span>Missed detections</span><b>28,557 → 24,519</b><strong>4,038 fewer</strong></div>
+<div><span>False positives</span><b>2,579 → 4,299</b><strong>1,720 more</strong></div>
+<div><span>Identity switches</span><b>127 → 132</b><strong>5 more</strong></div></figure>
+<section class="clips"><h4>What happens when a detection gets weaker?</h4>
+<p>In an earlier MOT17-02 experiment, I used the same YOLOX detections in both panels. The left panel keeps only high-confidence detections. The right lets ByteTrack use weaker detections to reconnect tracks.</p>
+<div class="examples"><figure><h5>Recovering a pedestrian</h5>
+<video controls playsinline muted preload="none" aria-label="Recovering a pedestrian, high-confidence only versus full ByteTrack" poster="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/recovery/frame_373.png" src="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/recovery/comparison.mp4"></video>
+<figcaption>At frame 373, look at the doorway. The green box marks the pedestrian. Only the right panel shows the orange tracking box, with a detection score of 0.15. <a href="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/recovery/frame_373.png">Inspect frame 373</a></figcaption></figure><figure><h5>Following an ID through a crossing</h5>
+<video controls playsinline muted preload="none" aria-label="Following an ID through a crossing, high-confidence only versus full ByteTrack" poster="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/frame_357.png" src="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/comparison.mp4"></video>
+<figcaption>Watch the pedestrians overlap near the center. Pause around frame 357 and follow the numbered boxes as the walkers separate. <a href="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/frame_357.png">Inspect frame 357</a></figcaption></figure></div><small>These clips show the <a href="https://github.com/Yamin310702/bytetrack-association-study/tree/main/archive/early_bytetrack">early ByteTrack experiment</a>. The V138 charts above use <a href="https://github.com/Yamin310702/bytetrack-association-study/tree/main/final_2026/verified_results/official_comparison">separate runs on MOT17-04, 05 and 11</a>.</small></section></article>
 <article><div><h3>AI Image Detection Under Blur and Compression</h3>
 <p>Our team compared five detectors on 9,766 CIFAKE validation images under 37 conditions. The model we built ranked first on clean images and last after degradation.</p>
 <p>We retrained it with Gaussian blur and a consistency loss. Balanced accuracy across seven families of image degradation rose from 69.15% to 89.71%. Clean accuracy fell from 95.59% to 94.95%.</p>
