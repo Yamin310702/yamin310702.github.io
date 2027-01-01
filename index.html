@@ -10,36 +10,39 @@
 <main>
 <div class="intro"><div><div class="role">Software engineer · Computer vision</div>
 <h1>Yamin Myat Aung</h1>
-<p>I write Python and study computer vision at Chung-Ang University. Lately I’ve been working on tracking people in crowds and teaching models how we use everyday objects.</p>
-<p>Take this chair. You can tell where to sit at a glance. Can a model find the seat from a partial view?</p>
-<a href="#chair">Read the study</a><a href="Yamin-Myat-Aung-Resume.pdf">Résumé (PDF)</a></div>
+<p>I’m Yamin. I write Python and study computer vision at Chung-Ang University. My recent work has a lot to do with what a camera can’t see.</p>
+<p>Sometimes that’s a person who’s just walked behind someone else. Other times it’s half a chair.</p>
+<a href="#chair">About the chair</a><a href="Yamin-Myat-Aung-Resume.pdf">Résumé (PDF)</a></div>
 <figure><canvas width="1150" height="1000" aria-label="Interactive illustration of a chair with its seat highlighted in blue. Drag to turn it."></canvas><figcaption>Chair sketch · seat in blue<button type="button" aria-label="Rotate the chair 30 degrees">Rotate ↻</button></figcaption></figure></div>
 <section id="projects"><div class="title"><h2>Projects</h2><small>10 projects, 5 with public code</small></div>
 <article id="chair"><div><h3>Where can I sit?</h3>
-<p>Hakon Maelum and I worked with 3D point clouds of everyday objects. We wanted the model to pick out the parts people could use without accidentally marking the background.</p>
-<p>We kept the OpenAD features fixed and trained three small prediction heads. Across 9,140 partial views, the change cut false alarms by 1.17 percentage points. We also missed a few more useful points.</p>
+<p>Try turning the chair above. The blue dots mark the seat. Now imagine you only get the dots facing you, and they’re all the same color. Which ones would you turn blue?</p>
+<p>Hakon Maelum and I worked on that problem for 18 different actions, including sitting. We tried changing how the model labeled each point while keeping the features it learned from OpenAD fixed.</p>
+<p>Our version marked less of the background by mistake. The catch was that it left out a little more of the surface we wanted, too.</p>
 <a href="https://yamin310702.github.io/T14-Affordance-Project/">Figures and report</a><a href="https://github.com/Yamin310702/T14-Affordance-Project">Code</a></div>
 <table><caption>2,285 objects, four views each. We reused the validation set, so the results are exploratory.</caption><thead><tr><th>Metric</th><th>Baseline</th><th>Ours</th></tr></thead><tbody><tr><td>False alarms</td><td>28.61%</td><td><strong>27.44%</strong></td></tr><tr><td>Foreground recall</td><td>86.72%</td><td>85.99%</td></tr><tr><td>Mean IoU</td><td>40.29%</td><td>40.75%</td></tr></tbody></table></article>
 <article><div><h3>Following someone through a crowd</h3>
-<p>When one person walks behind another, the tracker can give them a new ID as they reappear. I used motion and appearance to reconnect those tracks.</p>
-<p>On three MOT17 development scenes, my tracker scored 64.91 on IDF1, up from ByteTrack’s 59.16. But it still switched identities 132 times, five more than ByteTrack. That’s the number I’d look at first in a follow-up.</p>
+<p>A pedestrian disappears behind someone else for a second. When they step back into view, my tracker has to decide whether it’s seen them before.</p>
+<p>I used their direction of travel to predict where they’d reappear. Then I compared how they looked before and after they disappeared.</p>
+<p>On three MOT17 development scenes, my tracker beat ByteTrack on the overall identity score (64.91 vs. 59.16). Then I counted how often it actually switched people’s IDs. It did that 132 times, five more than ByteTrack. Those are the frames I’d go back to.</p>
 <a href="https://github.com/Yamin310702/bytetrack-association-study">Tracking code and benchmarks</a></div>
 <figure><svg class="chart" viewBox="0 0 330 144" role="img" aria-label="ByteTrack took 29.54 milliseconds per frame and my tracker took 122.64."><g fill="#242832" font-size="14"><text x="0" y="19">ByteTrack</text><text x="328" y="19" text-anchor="end">29.54 ms</text><rect y="30" width="79" height="16" fill="#939ba6"/><text x="0" y="84">My tracker</text><text x="328" y="84" text-anchor="end">122.64 ms</text><rect y="96" width="328" height="16" fill="#2148b1"/></g></svg><figcaption>Time per frame on the same T4 GPU</figcaption></figure></article>
 <article><div><h3>Can a detector spot a blurry AI image?</h3>
-<p>Our custom detector had the highest accuracy on clean CIFAKE images. Once we added blur and compression, it came last among the five models we tested.</p>
-<p>We ran the same 9,766 validation images through 37 conditions. EfficientNet-B0 handled the changes best in our comparison. The training setups differed, so we couldn’t attribute the gap to architecture alone.</p>
+<p>On clean CIFAKE images, our detector got nearly 96% right. That put it just ahead of MobileNetV3 by 0.13 percentage points.</p>
+<p>When we tested the same images under blur, compression and other changes, the ranking flipped. Our detector came last. EfficientNet-B0 went from fourth to first.</p>
+<p>We tested 9,766 images under 37 conditions. We trained the five models differently, so the results tell us which setup held up best. They don’t tell us why.</p>
 <a href="https://github.com/Yamin310702/cifake-robustness-project">Experiments and error analysis</a></div>
 <table><caption>Clean accuracy and balanced accuracy across degraded conditions, ranked by the latter.</caption><thead><tr><th>Detector</th><th>Clean</th><th>Degraded</th></tr></thead><tbody><tr><td>EfficientNet-B0</td><td>91.54%</td><td>78.49%</td></tr><tr><td>MobileNetV3-S</td><td>95.46%</td><td>74.70%</td></tr><tr><td>SmallCNN</td><td>94.88%</td><td>71.90%</td></tr><tr><td>ResNet18</td><td>89.47%</td><td>71.23%</td></tr><tr><td>Our CNN</td><td>95.59%</td><td>69.15%</td></tr></tbody></table></article>
 <h4>Earlier work</h4>
-<div class="compact"><a href="https://github.com/Yamin310702/tensorflow-ml-ymma">Handwritten digits</a><p>I compared two Keras networks on 10,000 MNIST digits. The network with dropout got 43 more digits right.</p></div>
-<div class="compact"><a href="https://github.com/Yamin310702/machine-learning-project">Six ML equations</a><p>I wrote sigmoid, softmax and four other functions in Python and tested them against their definitions.</p></div>
-<h4>Projects with private code</h4><div class="compact"><b>Image background editor</b><p>Separate a subject from the background of a photo.</p></div>
-<div class="compact"><b>Delivery prediction service</b><p>Send delivery details to a service and get a prediction back.</p></div>
-<div class="compact"><b>Disaster tweet classifier</b><p>Distinguish reports of an emergency from figurative language like “the crowd was on fire.”</p></div>
-<div class="compact"><b>Electric vehicle purchases</b><p>Estimate how likely someone is to buy an electric vehicle.</p></div>
-<div class="compact"><b>House prices</b><p>Estimate a home’s sale price from its features.</p></div>
+<div class="compact"><a href="https://github.com/Yamin310702/tensorflow-ml-ymma">Handwritten digits</a><p>My first network misread 305 of the 10,000 test digits. I trained a second one with dropout, which randomly switches off some neurons during training. It missed 262.</p></div>
+<div class="compact"><a href="https://github.com/Yamin310702/machine-learning-project">Six ML equations</a><p>After using Keras, I wanted to see what went on inside functions like softmax. I wrote six of them in Python and checked the math with tests.</p></div>
+<h4>Projects with private code</h4><div class="compact"><b>Image background editor</b><p>I built an editor that lets you cut the subject out of a photo. Think of a good portrait with a distracting background.</p></div>
+<div class="compact"><b>Delivery prediction service</b><p>For this project, I built a service around a delivery model so someone else could send in a request and get a prediction without running the model themselves.</p></div>
+<div class="compact"><b>Disaster tweet classifier</b><p>“The building is on fire” and “the band is on fire” have a lot of words in common. We trained a classifier to tell when someone was reporting a real emergency.</p></div>
+<div class="compact"><b>Electric vehicle purchases</b><p>My team estimated how likely someone was to buy an electric vehicle. A probability let us distinguish a close call from a confident prediction.</p></div>
+<div class="compact"><b>House prices</b><p>We built a model to estimate what a house would sell for, then compared its guesses with what buyers actually paid.</p></div>
 </section>
-<section id="journey"><h4>How I got here</h4><p>I joined GitHub in 2024. In 2025 I was editing image backgrounds and learning TensorFlow with handwritten digits. By the end of 2026, I was spending more time looking at the mistakes, like the moment a tracker loses someone in a crowd.</p></section>
+<section id="journey"><h4>How I got here</h4><p>I joined GitHub in 2024. A year later I was learning TensorFlow by counting how many digits a network got wrong. In 2026, I ran into a harder question. If a tracker scores better overall but mixes people up more often, is it the one I’d use?</p></section>
 <div class="about"><section id="education"><h2>Education</h2><p>Chung-Ang University</p><p>My coursework includes Computer Vision, 3D Machine Intelligence and Machine Learning Project.</p></section>
 <section id="resume"><h2>Résumé</h2><p><a href="Yamin-Myat-Aung-Resume.pdf" download>Download my résumé</a> (PDF, one page)</p></section></div>
 <section id="contact"><h2>Contact</h2><p>For questions about a project, <a href="https://github.com/Yamin310702/yamin310702.github.io/issues/new">write to me on GitHub</a>. The conversation will be public.</p><a href="https://github.com/Yamin310702">github.com/Yamin310702</a></section></main>
