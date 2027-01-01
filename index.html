@@ -79,6 +79,9 @@
 .flight-chart div{display:grid;grid-template-columns:62px 1fr 55px;align-items:center;gap:8px;margin-top:10px;text-align:right}
 .flight-chart span{background:#e7e8ec}
 .flight-chart i{display:block;background:var(--blue);height:14px}
+article h3{margin-bottom:6px}
+.project-type{display:block;font-size:14px;color:#565e68;line-height:1.45}
+.compact .project-type{margin-top:3px}
 </style></head>
 <body><nav id="top"><a href="#top" aria-label="Yamin Myat Aung">yma</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav>
 <main>
@@ -89,7 +92,7 @@
 <a href="mailto:dkspcyoshkji@gmail.com">Email me</a><a href="Yamin-Myat-Aung-Resume.pdf">Résumé (PDF)</a></div>
 <figure><canvas width="1150" height="1000" aria-label="Interactive illustration of a chair with its seat highlighted in blue. Drag to turn it."></canvas><figcaption>Chair sketch · seat in blue<button type="button" aria-label="Rotate the chair 30 degrees">Rotate ↻</button></figcaption></figure></div>
 <section id="projects"><div class="title"><h2>Selected Research</h2></div>
-<article id="chair"><div><h3>3D Affordance Prediction</h3>
+<article id="chair"><div><h3>3D Affordance Prediction</h3><small class="project-type">Team project · 2 members</small>
 <p>The blue dots on the chair above mark where someone can sit. Håkon Maelum and I studied how well a model could find regions like this when only part of an object was visible.</p>
 <p>Our model (E24) improved average overlap across 18 actions and made <strong>93,581 fewer false positives on background points</strong> than OpenAD across 9,140 partial views. It also missed slightly more of the foreground.</p>
 <a href="https://yamin310702.github.io/T14-Affordance-Project/">Figures and report</a><a href="https://github.com/Yamin310702/T14-Affordance-Project">Code</a></div>
@@ -115,7 +118,7 @@
 <figure><a href="https://yamin310702.github.io/T14-Affordance-Project/assets/architecture.png"><img loading="lazy" src="https://yamin310702.github.io/T14-Affordance-Project/assets/architecture.png" alt="E24 combines three residual heads with frozen OpenAD point features and CLIP text embeddings."></a></figure>
 <figure><a href="https://yamin310702.github.io/T14-Affordance-Project/assets/intervals.png"><img loading="lazy" src="https://yamin310702.github.io/T14-Affordance-Project/assets/intervals.png" alt="95% paired bootstrap intervals in percentage points: mean IoU +0.13 to +0.98, false alarm rate −1.37 to −0.97, recall −0.86 to −0.60."></a><figcaption>95% intervals from paired resampling of objects. Select a figure for the original.</figcaption></figure></details>
 <small><a href="https://github.com/Yamin310702/T14-Affordance-Project/blob/main/final_report/figures/E24_existing/E24_View_Diagnostics.csv">Per-view results</a> · <a href="https://github.com/Yamin310702/T14-Affordance-Project/tree/main/final_report/tables">Experiment tables</a></small></section></article>
-<article id="tracking"><div><h3>Multi-Object Tracking with ByteTrack</h3>
+<article id="tracking"><div><h3>Multi-Object Tracking with ByteTrack</h3><small class="project-type">Individual project</small>
 <p>I built a pedestrian tracker that reconnects a person’s path after someone walks in front of them. It uses YOLOv8n to detect people, then combines motion estimates with OSNet appearance features to match them across frames.</p>
 <p>My tracker (V138) missed <strong>14.1% fewer detections</strong> than ByteTrack across three MOT17 development scenes. It also scored higher on both identity matching and overall tracking accuracy.</p>
 <p>ByteTrack was faster and produced fewer false alarms. On the same T4 GPU it took 29.54 ms per frame, compared with 122.64 ms for V138.</p>
@@ -142,8 +145,8 @@
 <figcaption>At frame 373, look at the doorway. The green box marks the pedestrian. Only the right panel shows the orange tracking box, with a detection score of 0.15. <a href="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/recovery/frame_373.png">Inspect frame 373</a></figcaption></figure><figure><h5>Following an ID through a crossing</h5>
 <video controls playsinline muted preload="none" aria-label="Following an ID through a crossing, high-confidence only versus full ByteTrack" poster="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/frame_357.png" src="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/comparison.mp4"></video>
 <figcaption>Watch the pedestrians overlap near the center. Pause around frame 357 and follow the numbered boxes as the walkers separate. <a href="https://raw.githubusercontent.com/Yamin310702/bytetrack-association-study/main/archive/early_bytetrack/assets/identity_change/frame_357.png">Inspect frame 357</a></figcaption></figure></div><small>These clips show the <a href="https://github.com/Yamin310702/bytetrack-association-study/tree/main/archive/early_bytetrack">early ByteTrack experiment</a>. The V138 charts above use <a href="https://github.com/Yamin310702/bytetrack-association-study/tree/main/final_2026/verified_results/official_comparison">separate runs on MOT17-04, 05 and 11</a>.</small></section></article>
-<article id="cifake"><div><h3>CIFAKE · AI Image Detection Under Blur and Compression</h3>
-<p>Our team compared five detectors on 9,766 CIFAKE validation images under 37 conditions. The model we built ranked first on clean images and last after degradation.</p>
+<article id="cifake"><div><h3>CIFAKE · AI Image Detection Under Blur and Compression</h3><small class="project-type">Team project</small>
+<p>I helped compare five detectors on 9,766 CIFAKE validation images under 37 conditions. The model we built ranked first on clean images and last after degradation.</p>
 <p>Training with Gaussian blur and a consistency loss raised average accuracy on degraded images from <strong>69.15% to 89.71%</strong>. Clean accuracy fell by 0.64 percentage points.</p>
 <p>The biggest gain was on out-of-focus images. Accuracy rose from 59.84% to 89.77%, even though we used only Gaussian blur for adaptation.</p>
 <a href="https://github.com/Yamin310702/cifake-robustness-project">Experiments and error analysis</a></div>
@@ -165,14 +168,14 @@
 </section></article>
 </section>
 <section id="other-projects"><div class="title"><h2>Applied Projects</h2></div>
-<div class="compact"><b>Image background editor</b><p>I built a photo editor that separates a subject from the background of an image.</p></div>
-<div class="compact"><b>Delivery prediction service</b><p>I built a service around a trained delivery model so an application can request a prediction without running the model itself.</p></div>
-<div class="compact"><b>Disaster tweet classifier</b><p>My team trained a classifier to distinguish reports of real emergencies from figurative uses of words like “fire.”</p></div>
-<div class="compact"><b>Electric vehicle purchases</b><p>My team estimated the probability that a customer would buy an electric vehicle.</p></div>
-<div class="compact"><b>House prices</b><p>We estimated sale prices from property features and compared our estimates with actual sales.</p></div>
+<div class="compact"><div><b>Image background editor</b><small class="project-type">Team project</small></div><p>I worked on background removal, replacement and blur. I refined the subject mask so the editor could change the background while keeping the subject in focus.</p></div>
+<div class="compact"><div><b>Delivery prediction service</b><small class="project-type">Individual project</small></div><p>I built a FastAPI service that estimates the probability of a late delivery. I used Pydantic to check for missing or out-of-range inputs.</p></div>
+<div class="compact"><div><b>Disaster tweet classifier</b><small class="project-type">Team project</small></div><p>I built a TF-IDF baseline with logistic regression, compared GRU and LSTM models, and reviewed 30 misclassified tweets to see where our models went wrong.</p></div>
+<div class="compact"><div><b>Electric vehicle purchases</b><small class="project-type">Team project</small></div><p>I built the baseline models and evaluated them with stratified five-fold cross-validation. I also tested how home charging access and commute distance interact.</p></div>
+<div class="compact"><div><b>House prices</b><small class="project-type">Team project</small></div><p>I tested whether taking the logarithm of living area before scaling improved our price estimates. I kept the other inputs unchanged for the comparison.</p></div>
 </section>
 <details id="early-work"><summary><span>Additional Coursework</span><small>2 projects</small></summary>
-<article id="nerf"><div><h3>Novel View Synthesis with NeRF</h3>
+<article id="nerf"><div><h3>Novel View Synthesis with NeRF</h3><small class="project-type">Individual coursework</small>
 <p>I trained a neural radiance field on eight views of a synthetic scene and asked it to render a ninth. Without positional encoding, the checkerboard blurred into streaks. With encoding, I could make out individual squares and the edges of the green box.</p>
 <p>Both runs used 2,000 training steps. On the held-out view, positional encoding improved PSNR by <strong>9.63 dB</strong>.</p></div>
 <figure><div class="renders">
@@ -180,8 +183,8 @@
 <div><img src="nerf-encoded.png" width="64" height="64" alt="Checkerboard, green box and purple sphere rendered with positional encoding">Encoded<br><b>23.29 dB</b></div>
 <div><img src="nerf-reference.png" width="64" height="64" alt="Reference image of the same scene">Reference</div>
 </div><figcaption>Higher PSNR means a closer match to the reference image.</figcaption></figure></article>
-<article id="flight"><div><h3>Player Performance in Flappy Bird</h3>
-<p>Our team varied jump power, pipe spacing and gap size to see how each affected survival time. Ten players tried all 18 combinations, giving us 180 trials.</p>
+<article id="flight"><div><h3>Player Performance in Flappy Bird</h3><small class="project-type">Team project · 4 members</small>
+<p>I worked with three teammates to study how jump power, pipe spacing and gap size affected survival time. Ten players tried all 18 combinations, giving us 180 trials.</p>
 <p>Players lasted about 16 seconds on average at the lowest jump setting and just over 6 seconds at the highest.</p></div>
 <figure class="flight-chart"><b>Mean survival time by jump power</b>
 <div>Power 8<span><i style="width:99.59%"></i></span>15.94 s</div>
