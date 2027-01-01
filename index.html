@@ -2,24 +2,78 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yamin Myat Aung — Machine Learning & Computer Vision</title>
-<meta name="description" content="My journey from handwritten digit classification to 3D affordances and tracking people through occlusion. Experiments, results and code by Yamin Myat Aung.">
+<title>Yamin Myat Aung — Software Engineer</title>
+<meta name="description" content="Software engineering portfolio of Yamin Myat Aung. Python applications, machine learning and computer vision.">
 <style>
-*{box-sizing:border-box}html{background:#faf8f1;color:#172f2b;scroll-behavior:smooth;--rust:#ab4119;--rule:#c8ccc0}body{margin:auto;width:min(88%,1150px);font:17px/1.58 system-ui,sans-serif}a{color:inherit;text-underline-offset:5px}a:hover,summary:hover{color:var(--rust)}header,nav,footer,.row,figcaption{display:flex;align-items:center;justify-content:space-between;gap:22px}header{height:86px;border-bottom:1px solid var(--rule)}header a,.button{text-decoration:none}nav,footer,.button{font-size:14px;font-weight:550}.mark{font:bold 26px Georgia;letter-spacing:-2px}.mark span,em,.tag,b{color:var(--rust)}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:64px 0 80px;gap:4%}.tag,time,figcaption,small{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}.tag:before{content:"";display:inline-block;background:var(--rust);width:8px;height:8px;border-radius:50%;margin-right:10px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0}h1{font-size:clamp(68px,8.35vw,109px);letter-spacing:-.065em;line-height:.96;margin:25px 0}p{max-width:48ch;color:#40534e} .hero p{margin:0 0 30px;max-width:42ch}.button{background:#173b32;color:white;display:inline-flex;gap:32px;align-items:center;padding:14px 22px;border-radius:30px}.button:hover{background:var(--rust);color:white}figure{margin:0;position:relative;background:radial-gradient(#aab9aa70 .7px,transparent .9px) center/16px 16px}canvas{display:block;width:100%;aspect-ratio:1.15;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}figcaption{background:#faf8f1;border-top:1px solid var(--rule);padding-top:12px;font-size:11px}button{font:inherit;color:inherit;border:1px solid #9ba99b;background:transparent;border-radius:22px;padding:6px 12px;cursor:pointer}button:hover{background:#e6eadf}.row{border-top:1px solid #203e34;padding:32px 0}h2{font-size:clamp(42px,5vw,66px);letter-spacing:-.05em;line-height:1.1}details{border-top:1px solid var(--rule)}summary{display:grid;grid-template-columns:19% 1fr auto;align-items:center;cursor:pointer;list-style:none;padding:28px 0;gap:8px}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:26px Georgia;color:var(--rust)}details[open] summary:after{content:'−'}h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.035em;line-height:1.15}article{padding:0 0 34px calc(19% + 8px)}article p{max-width:65ch;margin:0 0 14px}article a{font-weight:600;font-size:15px;margin-right:24px}footer{border-top:1px solid;padding:30px 0 50px;margin-top:60px}
+*{box-sizing:border-box}html{background:#faf8f1;color:#172f2b;scroll-behavior:smooth;--rust:#ab4119;--rule:#c8ccc0}body{margin:auto;width:min(88%,1150px);font:17px/1.58 system-ui,sans-serif}a{color:inherit;text-underline-offset:5px}a:hover,summary:hover{color:var(--rust)}header,nav,footer,.row,figcaption{display:flex;align-items:center;justify-content:space-between;gap:22px}header{height:86px;border-bottom:1px solid var(--rule)}header a,.button{text-decoration:none}nav,footer,.button{font-size:14px;font-weight:550}.mark{font:bold 26px Georgia;letter-spacing:-2px}.mark span,em,.tag,b{color:var(--rust)}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:64px 0 80px;gap:4%}.tag,time,figcaption,small{font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}.tag:before{content:"";display:inline-block;background:var(--rust);width:8px;height:8px;border-radius:50%;margin-right:10px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0}h1{font-size:clamp(68px,8.35vw,109px);letter-spacing:-.045em;line-height:.96;margin:25px 0}p{max-width:48ch;color:#40534e} .hero p{margin:0 0 30px;max-width:42ch}.button{background:#173b32;color:white;display:inline-flex;gap:32px;align-items:center;padding:14px 22px;border-radius:30px}.button:hover{background:var(--rust);color:white}figure{margin:0;position:relative;background:radial-gradient(#aab9aa70 .7px,transparent .9px) center/16px 16px}canvas{display:block;width:100%;aspect-ratio:1.15;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}figcaption{background:#faf8f1;border-top:1px solid var(--rule);padding-top:12px;font-size:11px}button{font:inherit;color:inherit;border:1px solid #9ba99b;background:transparent;border-radius:22px;padding:6px 12px;cursor:pointer}button:hover{background:#e6eadf}.row{border-top:1px solid #203e34;padding:32px 0}h2{font-size:clamp(42px,5vw,66px);letter-spacing:-.05em;line-height:1.1}details{border-top:1px solid var(--rule)}summary{display:grid;grid-template-columns:19% 1fr auto;align-items:center;cursor:pointer;list-style:none;padding:28px 0;gap:8px}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:26px Georgia;color:var(--rust)}details[open] summary:after{content:'−'}h3{font-size:clamp(25px,3vw,38px);letter-spacing:-.035em;line-height:1.15}article{padding:0 0 34px calc(19% + 8px)}article p{max-width:65ch;margin:0 0 14px}article a{font-weight:600;font-size:15px;margin-right:24px}footer{border-top:1px solid;padding:30px 0 50px;margin-top:60px}
 @media(max-width:760px){header{height:68px}nav{gap:16px}.hero{grid-template-columns:auto;gap:42px;padding:48px 0}h1{font-size:16vw}figure{width:100%;max-width:470px;justify-self:center}summary{grid-template-columns:1fr auto;padding:22px 0}summary:after{grid-column:2;grid-row:1/3}article{padding-left:0}.row{align-items:start;flex-direction:column;gap:12px}figcaption{letter-spacing:0;gap:4px}footer{flex-wrap:wrap}body{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+html{background:#0c141d;color:#eff5fb;--rust:#68e2c3;--rule:#293846}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:76px}nav{gap:30px}nav a,footer,small,time{color:#b4c3d1}
+.mark,h1,h2,h3{font-family:inherit;font-weight:600}
+.mark{font-size:21px;letter-spacing:-1px}
+.hero{padding:60px 0 68px;grid-template-columns:1.05fr .95fr}
+h1{font-size:clamp(60px,7.7vw,100px);line-height:1.02;margin:18px 0 22px}
+em{font-style:normal;color:inherit}p{color:#b4c3d1}
+.hero p{font-size:19px;line-height:1.55;max-width:40ch}
+.tag,small,time,figcaption{font-size:12px}
+figure{background:radial-gradient(#86c3d338 .8px,transparent 1px) center/17px 17px}
+figcaption{background:#0c141d;font-size:11px}
+.button,button{border-radius:7px}
+button{border-color:#455b6b}button:hover{background:#213443}
+.button{background:var(--rust);color:#091b1d;font-weight:650;gap:22px}
+.button:hover{background:#96f6dc;color:#07161b}
+.secondary{display:inline-block;margin-left:24px;font-size:15px;text-decoration:none}
+.row{border-color:var(--rule);padding:36px 0 28px}
+h2{font-size:clamp(34px,4vw,48px)}
+h3{font-size:clamp(21px,2.5vw,30px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:60px}
+.card{display:flex;flex-direction:column;align-items:start;background:#111f2c;border:1px solid #2a4051;border-radius:12px;padding:26px;gap:15px}
+.card small,article a,.card a{color:var(--rust)}
+.card h3{font-size:25px}
+.card p{font-size:16px;margin:0 0 6px}
+.card a{font-size:14px;font-weight:600;margin-top:auto}
+.stack{color:#95acc0;font:13px/1.7 ui-monospace,monospace;margin-top:26px}
+.private{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0}
+.private:before{content:"";width:12px;height:14px;background:currentColor;clip-path:polygon(0 40%,16% 40%,16% 18%,30% 4%,70% 4%,84% 18%,84% 40%,68% 40%,68% 21%,60% 16%,40% 16%,32% 21%,32% 40%,100% 40%,100% 100%,0 100%)}
+.work{display:grid;grid-template-columns:1fr 1fr;column-gap:42px;margin-bottom:48px}
+.work div{border-top:1px solid var(--rule);padding:22px 0}
+.work h3{font-size:21px;letter-spacing:-.02em}
+.work p{font-size:16px;margin:6px 0 0}
+section{scroll-margin-top:12px}
+footer{border-color:var(--rule)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.card{gap:10px}.hero p{font-size:17px}}
+@media(max-width:760px){.hero,.work{grid-template-columns:1fr}.hero{padding:42px 0;gap:30px}h1{font-size:15vw}header{height:68px}nav{gap:16px;font-size:13px}.secondary{margin-left:13px;font-size:14px}.button{padding:13px 16px;gap:13px}.stack{font-size:12px}.grid,.work{margin-bottom:32px}figcaption{font-size:10px}.row{gap:10px}summary{padding:20px 0}}
 </style>
-<header id="top"><a class="mark" href="#top" aria-label="Yamin Myat Aung home">YMA<span>.</span></a><nav><a href="#journey">My journey</a><a href="https://github.com/Yamin310702">GitHub ↗</a></nav></header>
+<header id="top"><a class="mark" href="#top" aria-label="Yamin Myat Aung home">YMA<span>.</span></a><nav><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="https://github.com/Yamin310702">GitHub ↗</a></nav></header>
 <main>
 <section class="hero">
-<div><div class="tag">Machine learning &amp; computer vision</div>
-<h1>Yamin<br><em>Myat Aung</em></h1>
-<p>I started with handwritten digits. Now I study how vision models handle blurry images, find the seat of a chair, and follow someone who disappears behind a crowd.</p>
-<a class="button" href="#journey">Explore my journey <span>↓</span></a></div>
-<figure><canvas width="1150" height="1000" aria-label="Illustrative 3D point cloud of a chair. Orange points highlight where a person can sit. Drag horizontally to rotate."></canvas><figcaption><span><b>Fig. 01</b> &nbsp; Sit affordance · Sketch</span><button type="button" aria-label="Rotate chair by 30 degrees">↻ Rotate</button></figcaption></figure>
+<div><div class="tag">Software Engineer</div>
+<h1>Yamin<br>Myat Aung</h1>
+<p>I build Python applications and computer vision systems. My work explores how models handle messy inputs, from blurred images to crowded video.</p>
+<a class="button" href="#projects">View projects <span>↓</span></a><a class="secondary" href="https://github.com/Yamin310702">GitHub ↗</a>
+<div class="stack">Python · TensorFlow · Keras · Git</div></div>
+<figure><canvas width="1150" height="1000" aria-label="Illustrative 3D point cloud of a chair. Mint points highlight where a person can sit. Drag horizontally to rotate."></canvas><figcaption><span><b>Fig. 01</b> &nbsp; 3D seating surface</span><button type="button" aria-label="Rotate chair by 30 degrees">↻ Rotate</button></figcaption></figure>
 </section>
+<section id="projects">
+<div class="row"><h2>Selected work</h2><small>Computer vision</small></div>
+<div class="grid">
+<div class="card"><small>01 / Video tracking</small><h3>Tracking people through occlusion</h3><p>I combined motion and appearance cues to reconnect tracks. On development scenes, IDF1 rose from 59.16 to 64.91, with a fourfold increase in processing time per frame.</p><a href="https://github.com/Yamin310702/bytetrack-association-study">Review the benchmark ↗</a></div>
+<div class="card"><small>02 / 3D perception</small><h3>Finding usable surfaces in 3D</h3><p>We evaluated 9,140 partial views of objects. Our model reduced background false alarms by 1.17 percentage points, with a small drop in foreground recall.</p><a href="https://yamin310702.github.io/T14-Affordance-Project/">Read the study ↗</a></div>
+<div class="card"><small>03 / Image classification</small><h3>Testing AI image detectors</h3><p>We compared five classifiers under 37 conditions. The model that led on clean images lost its lead when we introduced blur and compression.</p><a href="https://github.com/Yamin310702/cifake-robustness-project">Explore the experiments ↗</a></div>
+</div></section>
+<section><div class="row"><h2>Applied projects</h2><small class="private">Private code · 5 projects</small></div>
+<div class="work">
+<div><h3>Image Background Editor</h3><p>An image editing tool for separating a subject from its background.</p></div>
+<div><h3>Delivery Prediction Service</h3><p>A service that accepts delivery details and returns a prediction for each request.</p></div>
+<div><h3>Disaster Tweet Classification</h3><p>A text classifier that distinguishes reports of real disasters from everyday uses of disaster-related language.</p></div>
+<div><h3>EV Purchase Prediction</h3><p>A classification project that estimates the likelihood of an electric vehicle purchase.</p></div>
+<div><h3>House Price Prediction</h3><p>A regression project that estimates the sale price of a home from its characteristics.</p></div>
+</div></section>
 <section id="journey">
-<div class="row"><h2>My journey</h2><small>2024 – 2026 &nbsp; / &nbsp; 05 projects</small></div>
+<div class="row"><h2>My journey</h2><small>2024 – 2026 &nbsp; / &nbsp; Public work</small></div>
 <details><summary><time datetime="2024-05">May 2024</time><h3>Joining GitHub</h3></summary><article><p>I opened my GitHub account in May 2024. The public projects below trace my work from a single notebook to experiments with thousands of 3D views.</p><a href="https://github.com/Yamin310702">View profile ↗</a></article></details>
 <details open><summary><time datetime="2025-12">Dec 2025</time><h3>Recognizing handwritten digits</h3></summary><article><p>My first TensorFlow experiment asked whether randomly switching off some neurons during training would help a network recognize new digits. I compared two training curves and tested both models on 10,000 MNIST images.</p><p>With 30% dropout, test accuracy rose from <b>96.95% to 97.38%</b>.</p><a href="https://github.com/Yamin310702/tensorflow-ml-ymma">See the notebooks ↗</a></article></details>
 <details><summary><time datetime="2026-09">Sep 2026</time><h3>Writing the equations in Python</h3></summary><article><p>After using Keras layers, I went back to the math behind them. In my first machine learning lab, I worked through six equations, including sigmoid and softmax, and used tests to check the implementations.</p><a href="https://github.com/Yamin310702/machine-learning-project">Explore the lab ↗</a></article></details>
@@ -51,11 +105,11 @@ function draw(){
  ctx.clearRect(0,0,1150,1000);
  let c=Math.cos(angle),s=Math.sin(angle);
  function project([x,y,z,k]){let depth=z*c-x*s;return [575+198*(x*c+z*s),490-182*(y-2)+76*depth,depth+.42*y,k]}
- ctx.strokeStyle='#819c8944';ctx.lineWidth=1.4;
+ ctx.strokeStyle='#7799aa77';ctx.lineWidth=1.4;
  for(let i=-4;i<=4;i++)for(let j of [-1,1]){
  let p=project([i*.42,0,0]),a=project([i*.42,0,j*1.65]),b=project([0,0,i*.42]),e=project([j*1.65,0,i*.42]);ctx.beginPath();ctx.moveTo(...p.slice(0,2));ctx.lineTo(...a.slice(0,2));ctx.moveTo(...b.slice(0,2));ctx.lineTo(...e.slice(0,2));ctx.stroke()}
  for(let [x,y,d,k] of points.map(project).sort((a,b)=>a[2]-b[2])){
- ctx.fillStyle=k?(d>1?'#eb571bc9':'#bc390dbd'):(d>.6?'#113b32dc':'#245b50aa');ctx.fillRect(x,y,3.6,3.6)}
+ ctx.fillStyle=k?(d>1?'#65ffceb5':'#23d9bbad'):(d>.6?'#d8eeffde':'#76add69c');ctx.fillRect(x,y,3.6,3.6)}
 }
 draw();document.querySelector('button').onclick=()=>{angle+=Math.PI/6;draw()};
 let last;canvas.onpointerdown=e=>{last=e.clientX;canvas.setPointerCapture(e.pointerId)};
