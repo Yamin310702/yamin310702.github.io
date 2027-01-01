@@ -5,7 +5,17 @@
 <style>
 *{box-sizing:border-box}html{background:#fbfaf6;color:#212329;--blue:#2148b1;--line:#d4d5ce}body{width:min(90%,980px);margin:auto;font:17px/1.58 -apple-system,BlinkMacSystemFont,Arial,sans-serif}a,button{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}a:hover,button:hover{color:#a43e21}nav,footer,figcaption,.title{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{padding:24px 0;border-bottom:1px solid var(--line);font-size:15px;gap:26px}nav a:first-child{font:italic bold 24px Georgia;margin-right:auto;text-decoration:none}nav a:not(:hover){text-decoration:none}h1,h2,h3{font:normal 36px/1.12 Georgia,serif;letter-spacing:-.035em;margin:0}h1{font-size:clamp(47px,6vw,73px);letter-spacing:-.055em}h3{font-size:29px}p{margin:12px 0;color:#353a40}.intro,article,.about{display:grid;grid-template-columns:1.65fr 1fr;gap:5%;align-items:center}.intro{padding:52px 0 60px}.intro p{font-size:19px;margin:18px 0;max-width:46ch}.intro a{margin-right:22px}figure{margin:0;min-width:0}canvas{width:100%;display:block;cursor:grab;touch-action:pan-y}canvas:active{cursor:grabbing}figcaption,small,time,footer,caption{font-size:14px;color:#5c6269}button{border:0;background:none;font:inherit;cursor:pointer;padding:6px 0}section{scroll-margin:18px}.title,.about,footer{border-top:1.5px solid #31353b;padding:22px 0}.title small{font-variant-numeric:tabular-nums}article{border-bottom:1px solid var(--line);padding:31px 0 36px}article a{font-size:15px;margin-right:20px}article h3{margin-bottom:16px}article:first-of-type{border-top:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 3px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}caption{text-align:left;caption-side:bottom;padding-top:9px;font-size:13px}strong{color:var(--blue)}.note{font:italic 21px/1.4 Georgia;color:var(--blue);border-left:2px solid;padding:4px 0 4px 22px}h4{font:italic 23px Georgia;margin:32px 0 12px}.compact{display:grid;grid-template-columns:30% 1fr;gap:20px;border-top:1px solid var(--line);padding:15px 0;font-size:16px}.compact p{margin:0}.compact b{font-weight:550}.about{margin-top:44px;align-items:start;padding:32px 0}.about h2,#contact h2{font-size:30px}#contact{border-top:1px solid var(--line);padding:30px 0 40px}#contact p{max-width:65ch}footer{padding-bottom:46px}.chart{display:block;width:100%;height:auto}.role{font-size:15px;color:var(--blue);margin:0 0 8px}#journey{margin-top:37px}#journey p{max-width:68ch}
 @media(max-width:800px){.intro,article,.about{grid-template-columns:1fr;gap:24px}.intro{padding:36px 0}.intro p{font-size:17px}figure,table{width:100%;max-width:390px;justify-self:center}.intro figure{max-width:310px}.compact{grid-template-columns:1fr;gap:3px}nav{gap:14px;font-size:14px;flex-wrap:wrap}nav a:first-child{font-size:21px}.title{align-items:baseline;flex-wrap:wrap;gap:8px}h1{font-size:clamp(39px,9.7vw,61px)}h3{font-size:26px}.intro a{margin-right:14px}article{padding:25px 0}.about{margin-top:30px}footer{font-size:13px}}
-#other-projects,#early-work{margin-top:42px}
+#other-projects{margin-top:42px}
+#early-work{margin-top:12px;border-block:1px solid var(--line);scroll-margin-top:20px}
+#early-work summary{cursor:pointer;display:flex;align-items:center;gap:12px;list-style:none;padding:18px 0;color:var(--blue)}
+#early-work summary::-webkit-details-marker{display:none}
+#early-work summary:after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:-4px 5px 0 0}
+#early-work[open] summary:after{transform:rotate(225deg);margin-top:4px}
+#early-work summary span{font:normal 22px Georgia,serif;letter-spacing:-.025em;margin-right:auto}
+#early-work summary small{white-space:nowrap}
+#early-work summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#early-work summary:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:420px){#early-work summary span{font-size:19px}#early-work summary{gap:8px}#early-work summary small{font-size:12px}}
 .study{grid-column:1/-1;width:100%;max-width:100%;margin:0 auto}.study img{display:block;width:100%;max-height:280px;object-fit:contain}.study figcaption{margin-top:9px}article{row-gap:25px}.role{line-height:1.5}.intro a{display:inline-block} #contact a{overflow-wrap:anywhere}
 .scores{font-size:14px;font-variant-numeric:tabular-nums}
 .legend{display:flex;gap:20px}
@@ -70,7 +80,7 @@
 <p>My recent projects cover pedestrian tracking, 3D perception and detecting AI-generated images.</p>
 <a href="mailto:dkspcyoshkji@gmail.com">Email me</a><a href="Yamin-Myat-Aung-Resume.pdf">Résumé (PDF)</a></div>
 <figure><canvas width="1150" height="1000" aria-label="Interactive illustration of a chair with its seat highlighted in blue. Drag to turn it."></canvas><figcaption>Chair sketch · seat in blue<button type="button" aria-label="Rotate the chair 30 degrees">Rotate ↻</button></figcaption></figure></div>
-<section id="projects"><div class="title"><h2>Selected Projects</h2></div>
+<section id="projects"><div class="title"><h2>Selected Research</h2></div>
 <article id="chair"><div><h3>3D Affordance Prediction</h3>
 <p>The blue dots on the chair above mark where someone can sit. Håkon Maelum and I studied how well a model could find regions like this when only part of an object was visible.</p>
 <p>Our model (E24) improved average overlap across 18 actions and made <strong>93,581 fewer false positives on background points</strong> than OpenAD across 9,140 partial views. It also missed slightly more of the foreground.</p>
@@ -146,17 +156,17 @@
 <small>Exploratory results on a reused validation split. <a href="https://github.com/Yamin310702/cifake-robustness-project/blob/main/results/summary/research_questions_group_summary.csv">Source data</a> · <a href="https://github.com/Yamin310702/cifake-robustness-project/blob/main/docs/RESEARCH_QUESTIONS_RESULTS.md">Full report</a></small>
 </section></article>
 </section>
-<section id="other-projects"><div class="title"><h2>Other Projects</h2></div>
+<section id="other-projects"><div class="title"><h2>Applied Projects</h2></div>
 <div class="compact"><b>Image background editor</b><p>I built a photo editor that separates a subject from the background of an image.</p></div>
 <div class="compact"><b>Delivery prediction service</b><p>I built a service around a trained delivery model so an application can request a prediction without running the model itself.</p></div>
 <div class="compact"><b>Disaster tweet classifier</b><p>My team trained a classifier to distinguish reports of real emergencies from figurative uses of words like “fire.”</p></div>
 <div class="compact"><b>Electric vehicle purchases</b><p>My team estimated the probability that a customer would buy an electric vehicle.</p></div>
 <div class="compact"><b>House prices</b><p>We estimated sale prices from property features and compared our estimates with actual sales.</p></div>
 </section>
-<section id="early-work"><div class="title"><h2>Early Work</h2></div>
+<details id="early-work"><summary><span>Additional Coursework</span><small>2 projects</small></summary>
 <div class="compact"><a href="https://github.com/Yamin310702/tensorflow-ml-ymma">Handwritten digits</a><p>I trained two Keras networks on MNIST. With 30% dropout, the second network misread 262 of 10,000 test digits, down from 305.</p></div>
 <div class="compact"><a href="https://github.com/Yamin310702/machine-learning-project">Six ML equations</a><p>I implemented six functions in Python and NumPy, then compared the speed of a Python loop and a vectorized version of softmax.</p></div>
-</section>
+</details>
 
 <div class="about"><section id="education"><h2>Education</h2><p>Chung-Ang University · Seoul, South Korea</p><p>Bachelor’s degree in Software Engineering<br>Expected August 2027</p><p>Coursework includes Computer Vision, 3D Machine Intelligence and Machine Learning Project.</p></section>
 <section id="resume"><h2>Résumé</h2><p>Python, NumPy, TensorFlow, Keras, Git and Jupyter</p><p><a href="Yamin-Myat-Aung-Resume.pdf" download>Download my résumé</a> (PDF, one page)</p></section></div>
