@@ -46,31 +46,39 @@ section{scroll-margin-top:12px}
 footer{border-color:var(--rule)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.card{gap:10px}.hero p{font-size:17px}}
 @media(max-width:760px){.hero,.work{grid-template-columns:1fr}.hero{padding:42px 0;gap:30px}h1{font-size:15vw}header{height:68px}nav{gap:16px;font-size:13px}.secondary{margin-left:13px;font-size:14px}.button{padding:13px 16px;gap:13px}.stack{font-size:12px}.grid,.work{margin-bottom:32px}figcaption{font-size:10px}.row{gap:10px}summary{padding:20px 0}}
+
+#projects .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card .private{color:#b4c3d1;font:14px system-ui;margin-top:auto}
+#journey{margin-bottom:44px}.bio{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding-bottom:50px}
+.bio section,#contact{border-top:1px solid var(--rule);padding-top:32px}
+.bio h2,#contact h2{margin-bottom:24px}
+.bio h3{font-size:23px}
+#contact .secondary{margin:0 24px 0 0;color:var(--rust)}
+@media(max-width:760px){header{height:auto;display:block;padding:15px 0}nav{margin-top:12px;gap:8px;justify-content:space-between;flex-wrap:wrap}#projects .grid,.bio{grid-template-columns:1fr}.bio{gap:25px}.bio section,#contact{padding-top:25px}}
 </style>
-<header id="top"><a class="mark" href="#top" aria-label="Yamin Myat Aung home">YMA<span>.</span></a><nav><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="https://github.com/Yamin310702">GitHub ↗</a></nav></header>
+<header id="top"><a class="mark" href="#top" aria-label="Yamin Myat Aung home">YMA<span>.</span></a><nav><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#education">Education</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section class="hero">
 <div><div class="tag">Software Engineer</div>
 <h1>Yamin<br>Myat Aung</h1>
 <p>I build Python applications and computer vision systems. My work explores how models handle messy inputs, from blurred images to crowded video.</p>
-<a class="button" href="#projects">View projects <span>↓</span></a><a class="secondary" href="https://github.com/Yamin310702">GitHub ↗</a>
+<a class="button" href="#projects">View all 10 projects <span>↓</span></a><a class="secondary" href="https://github.com/Yamin310702">GitHub ↗</a>
 <div class="stack">Python · TensorFlow · Keras · Git</div></div>
 <figure><canvas width="1150" height="1000" aria-label="Illustrative 3D point cloud of a chair. Mint points highlight where a person can sit. Drag horizontally to rotate."></canvas><figcaption><span><b>Fig. 01</b> &nbsp; 3D seating surface</span><button type="button" aria-label="Rotate chair by 30 degrees">↻ Rotate</button></figcaption></figure>
 </section>
 <section id="projects">
-<div class="row"><h2>Selected work</h2><small>Computer vision</small></div>
+<div class="row"><h2>Projects (10)</h2><small>5 public · 5 private</small></div>
 <div class="grid">
 <div class="card"><small>01 / Video tracking</small><h3>Tracking people through occlusion</h3><p>I combined motion and appearance cues to reconnect tracks. On development scenes, IDF1 rose from 59.16 to 64.91, with a fourfold increase in processing time per frame.</p><a href="https://github.com/Yamin310702/bytetrack-association-study">Review the benchmark ↗</a></div>
 <div class="card"><small>02 / 3D perception</small><h3>Finding usable surfaces in 3D</h3><p>We evaluated 9,140 partial views of objects. Our model reduced background false alarms by 1.17 percentage points, with a small drop in foreground recall.</p><a href="https://yamin310702.github.io/T14-Affordance-Project/">Read the study ↗</a></div>
 <div class="card"><small>03 / Image classification</small><h3>Testing AI image detectors</h3><p>We compared five classifiers under 37 conditions. The model that led on clean images lost its lead when we introduced blur and compression.</p><a href="https://github.com/Yamin310702/cifake-robustness-project">Explore the experiments ↗</a></div>
-</div></section>
-<section><div class="row"><h2>Applied projects</h2><small class="private">Private code · 5 projects</small></div>
-<div class="work">
-<div><h3>Image Background Editor</h3><p>An image editing tool for separating a subject from its background.</p></div>
-<div><h3>Delivery Prediction Service</h3><p>A service that accepts delivery details and returns a prediction for each request.</p></div>
-<div><h3>Disaster Tweet Classification</h3><p>A text classifier that distinguishes reports of real disasters from everyday uses of disaster-related language.</p></div>
-<div><h3>EV Purchase Prediction</h3><p>A classification project that estimates the likelihood of an electric vehicle purchase.</p></div>
-<div><h3>House Price Prediction</h3><p>A regression project that estimates the sale price of a home from its characteristics.</p></div>
+<div class="card"><small>04 / Neural networks</small><h3>Handwritten digit recognition</h3><p>I compared two TensorFlow networks on 10,000 MNIST test images. With dropout, test accuracy rose from 96.95% to 97.38%.</p><a href="https://github.com/Yamin310702/tensorflow-ml-ymma">View notebooks ↗</a></div>
+<div class="card"><small>05 / Python</small><h3>Machine learning fundamentals</h3><p>I implemented six core equations, including sigmoid and softmax, in Python and checked the results with automated tests.</p><a href="https://github.com/Yamin310702/machine-learning-project">View the lab ↗</a></div>
+<div class="card"><small>06 / Image editing</small><h3>Image Background Editor</h3><p>An image editing tool for separating a subject from its background.</p><span class="private">Private code</span></div>
+<div class="card"><small>07 / Prediction service</small><h3>Delivery Prediction Service</h3><p>A service that accepts delivery details and returns a prediction for each request.</p><span class="private">Private code</span></div>
+<div class="card"><small>08 / Natural language processing</small><h3>Disaster Tweet Classification</h3><p>A text classifier that distinguishes reports of real disasters from everyday uses of disaster-related language.</p><span class="private">Private code</span></div>
+<div class="card"><small>09 / Classification</small><h3>EV Purchase Prediction</h3><p>A classification project that estimates the likelihood of an electric vehicle purchase.</p><span class="private">Private code</span></div>
+<div class="card"><small>10 / Regression</small><h3>House Price Prediction</h3><p>A regression project that estimates the sale price of a home from its characteristics.</p><span class="private">Private code</span></div>
 </div></section>
 <section id="journey">
 <div class="row"><h2>My journey</h2><small>2024 – 2026 &nbsp; / &nbsp; Public work</small></div>
@@ -80,7 +88,12 @@ footer{border-color:var(--rule)}
 <details><summary><time datetime="2026-10">Oct 2026</time><h3>Detecting AI images through blur</h3></summary><article><p>Which detector would I trust after an image had been compressed or blurred? We compared five models on the same 9,766 CIFAKE validation images across 37 conditions.</p><p>Our custom CNN led on clean images at <b>95.59%</b>. Its balanced accuracy across degraded conditions fell to 69.15%, while EfficientNet-B0 led that comparison at 78.49%.</p><a href="https://github.com/Yamin310702/cifake-robustness-project">Compare the models ↗</a></article></details>
 <details><summary><time datetime="2026-10">Oct 2026</time><h3>Finding where to sit in 3D</h3></summary><article><p>A chair has legs, a back and a seat. Which points tell us where to sit? Hakon Maelum and I studied how well a model could locate regions for 18 actions when it saw only part of an object.</p><p>Across 9,140 partial views, our model reduced background false alarms from <b>28.61% to 27.44%</b>. Foreground recall fell by 0.73 percentage points. We reused validation data, so these results are exploratory.</p><a href="https://yamin310702.github.io/T14-Affordance-Project/">Read the study ↗</a><a href="https://github.com/Yamin310702/T14-Affordance-Project">Code ↗</a></article></details>
 <details><summary><time datetime="2026-11">Nov 2026</time><h3>Keeping track of people in a crowd</h3></summary><article><p>When someone walks behind another person, can a tracker recover their identity? I combined motion prediction and appearance features to reconnect tracks after a person came back into view.</p><p>On development scenes, my tracker improved the IDF1 identity score from <b>59.16 to 64.91</b> compared with ByteTrack. It also switched identities five more times and took about four times as long per frame.</p><a href="https://github.com/Yamin310702/bytetrack-association-study">See the tracking experiments ↗</a></article></details>
-</section></main>
+</section>
+<div class="bio">
+<section id="education"><h2>Education</h2><h3>Chung-Ang University</h3><p>My coursework in Machine Learning Project, Computer Vision and 3D Machine Intelligence covered model evaluation, tracking and 3D perception.</p></section>
+<section id="resume"><h2>Résumé</h2><p>My technical skills, university coursework and selected engineering projects in one page.</p><a class="button" href="Yamin-Myat-Aung-Resume.pdf" download>Download résumé · PDF ↓</a></section>
+</div>
+<section id="contact"><h2>Contact</h2><p>Have a question about my work? Open a public issue on my portfolio repository. Please keep personal details out of the message.</p><a class="secondary" href="https://github.com/Yamin310702/yamin310702.github.io/issues/new">Ask a public question ↗</a><a class="secondary" href="https://github.com/Yamin310702">GitHub profile ↗</a></section></main>
 <footer><span>Yamin Myat Aung</span><a href="https://github.com/Yamin310702">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
 <script>
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),points=[];
